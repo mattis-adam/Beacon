@@ -1,0 +1,36 @@
+﻿@page "/"
+
+<PageTitle>Beacon</PageTitle>
+
+<div class="home">
+    <section class="hero">
+        <div class="hero-text">
+            <h1 class="hero-title">The health of the internet, at a glance.</h1>
+            <p class="hero-sub">
+                Beacon watches the public status pages of the tech services you rely on,
+                and shows you in one look when something breaks.
+            </p>
+            <a class="cta" href="Dashboard">Open the dashboard</a>
+            <p class="hero-meta">Sources: Claude · Discord</p>
+        </div>
+
+        <div class="hero-lamp status-operational" aria-hidden="true"></div>
+    </section>
+
+    <section class="sources">
+        <article class="card">
+            <h2 class="card-name">Live status</h2>
+            <p class="card-desc">Each service shows its current state, with a label and a color, and when it was last checked.</p>
+        </article>
+
+        <article class="card">
+            <h2 class="card-name">One global signal</h2>
+            <p class="card-desc">The lamp takes the color of the most serious status among all sources.</p>
+        </article>
+
+        <article class="card">
+            <h2 class="card-name">Alerts, soon</h2>
+            <p class="card-desc">Discord and email notifications when a service changes state.</p>
+        </article>
+    </section>
+</div>

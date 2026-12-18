@@ -1,13 +1,19 @@
 @inject IJSRuntime JS
 @using Beacon.Web.Components.Ui;
 
-<button type="button" class="theme-toggle" @onclick="ToggleAsync"
-        aria-label="@(isNight ? "Passer au thème Jour" : "Passer au thème Nuit")">
-    <Icon Path="@(isNight ? Icons.Sun : Icons.Moon)" Size="20" Stroke="2" />
+<button type="button"
+        class="theme-toggle @(isNight ? "is-night" : null)"
+        role="switch"
+        aria-checked="@(isNight ? "true" : "false")"
+        aria-label="Night theme"
+        title="@(isNight ? "Switch to Day theme" : "Switch to Night theme")" @onclick="ToggleAsync">
+    <span class="theme-toggle-icon sun"><Icon Path="@Icons.Sun" Size="16" Stroke="2" /></span>
+    <span class="theme-toggle-icon moon"><Icon Path="@Icons.Moon" Size="16" Stroke="2" /></span>
+    <span class="theme-toggle-thumb" aria-hidden="true"></span>
 </button>
 
 @code {
-    private bool isNight = true;
+    private bool isNight = false;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

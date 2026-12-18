@@ -1,0 +1,44 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+}
+
+    .home h2 {
+        margin: 0;
+    }
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    padding: 12px 20px;
+    border: 1px solid color-mix(in srgb, var(--sand) 30%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--marine);
+    color: var(--on-marine);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s, background .15s;
+}
+
+    .cta:hover {
+        background: color-mix(in srgb, black 20%, var(--marine));
+        transform: translateY(-1px);
+    }
+
+.hero-lamp {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--c) 0 22%, color-mix(in srgb, var(--c) 35%, transparent) 23% 45%, color-mix(in srgb, var(--c) 12%, transparent) 46% 70%, transparent 71%);
+}
+
+@media (max-width: 640px) {
+    .home {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,61 @@
+.theme-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: 4.25rem;
+    height: 2.25rem;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sand-soft);
+    cursor: pointer;
+    transition: background .3s, border-color .3s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--ink-muted);
+}
+
+/* Le curseur : une moitié de la piste, glisse de gauche (Jour) à droite (Nuit) */
+.theme-toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    box-shadow: 0 1px 3px color-mix(in srgb, black 25%, transparent);
+    transition: transform .3s cubic-bezier(.4, 0, .2, 1), background .3s;
+}
+
+.theme-toggle.is-night .theme-toggle-thumb {
+    transform: translateX(100%);
+}
+
+/* Icônes au-dessus du curseur ; l'icône active prend de la couleur */
+.theme-toggle-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--ink-muted);
+    transition: color .3s;
+}
+
+.theme-toggle:not(.is-night) .sun {
+    color: var(--status-degraded);
+}
+
+.theme-toggle.is-night .moon {
+    color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle-thumb,
+    .theme-toggle-icon {
+        transition: none;
+    }
+}
