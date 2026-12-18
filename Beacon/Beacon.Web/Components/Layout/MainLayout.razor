@@ -1,4 +1,5 @@
-﻿@inherits LayoutComponentBase
+﻿@using Beacon.Web.Components.Ui
+@inherits LayoutComponentBase
 
 <div class="page">
     <div class="sidebar">
@@ -6,7 +7,12 @@
     </div>
 
     <main>
-        <article class="content px-4">
+        <header class="app-bar">
+            <span class="app-bar-title">Service status</span>
+            <ThemeToggle @rendermode="InteractiveServer" />
+        </header>
+
+        <article class="content">
             @Body
         </article>
     </main>

@@ -5,15 +5,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
-
-
     <script>
-        (function () {
-            let t = null;
-            try { t = localStorage.getItem("beacon-theme"); } catch { }
-            if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "jour" : "nuit";
-            document.documentElement.dataset.theme = t;
-        })();
+     (function () {
+           try {
+            var t = localStorage.getItem("beacon-theme");
+            document.documentElement.dataset.theme = (t === "jour" || t === "nuit") ? t : "nuit";
+           } catch {
+            document.documentElement.dataset.theme = "nuit";
+                }
+                    })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
